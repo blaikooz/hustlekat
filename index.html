@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Hustlekat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.0/dist/phaser.min.js"></script>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <div id="hud">
+      <div class="hud-left">
+        <div class="title-card">
+          <span class="title">hustlekat</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="score-panel">
+          <div class="score-chip">
+            <span class="label">DISTANCE</span>
+            <span id="distance-value">0</span>
+          </div>
+          <div class="score-chip">
+            <span class="label">BONUS</span>
+            <span id="bonus-value">0</span>
+          </div>
+          <div class="score-chip">
+            <span class="label">BEST</span>
+            <span id="best-value">0</span>
+          </div>
+          <span class="panel-divider"></span>
+          <button id="pause-button" class="icon-chip" title="Pause (P)">
+            <span class="icon">&#10074;&#10074;</span>
+            <span class="shortcut">(P)</span>
+          </button>
+          <button id="restart-button" class="icon-chip" title="Restart (R)">
+            <span class="icon">&#8635;</span>
+            <span class="shortcut">(R)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bottom-bar">
+      <div id="touch-controls" aria-label="Touch controls">
+        <div class="key-cluster">
+          <button data-action="jump" class="key-btn arrow-up">&#9650;</button>
+          <button data-action="attack" class="key-btn attack-btn">K</button>
+          <button data-action="dash" class="key-btn spacebar-btn">
+            <span>DASH</span>
+            <span class="spacebar-hint">(space)</span>
+          </button>
+          <button data-action="left" class="key-btn arrow-left">&#9664;</button>
+          <button data-action="down" class="key-btn arrow-down">&#9660;</button>
+          <button data-action="right" class="key-btn arrow-right">&#9654;</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-over-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Game Over</h2>
+        <p class="modal-score">
+          Distance <strong id="final-distance">0</strong> &middot; Bonus <strong id="final-bonus">0</strong>
+        </p>
+        <button id="modal-restart-button" class="primary-button">Restart (R)</button>
+      </div>
+    </div>
+
+    <div id="pause-modal" class="modal hidden">
+      <div class="modal-card pause-card">
+        <h2>Paused</h2>
+        <p class="modal-score">
+          Distance <strong id="pause-distance">0</strong> &middot; Bonus <strong id="pause-bonus">0</strong>
+        </p>
+        <div class="modal-actions">
+          <button id="resume-button" class="primary-button">Resume (P)</button>
+          <button id="pause-restart-button" class="secondary-button">Restart (R)</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="chunks.js?v=3"></script>
+    <script src="game.js?v=14"></script>
+  </body>
+</html>

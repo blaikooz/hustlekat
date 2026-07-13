@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"index.html %{http_code}\\\\n\" http://localhost:8000/index.html)",
+      "Bash(curl -s -o /dev/null -w \"chunks.js  %{http_code}\\\\n\" http://localhost:8000/chunks.js)",
+      "Bash(curl -s -o /dev/null -w \"game.js    %{http_code}\\\\n\" http://localhost:8000/game.js)",
+      "Bash(node --check game.js)",
+      "Bash(curl -s -o /dev/null -w \"index %{http_code}  styles %{http_code}\\\\n\" http://localhost:8000/index.html)",
+      "Bash(curl -s -o /dev/null -w \"styles.css %{http_code}\\\\n\" http://localhost:8000/styles.css)",
+      "Bash(curl -s -o /dev/null -w \"index %{http_code}\\\\n\" http://localhost:8000/index.html)",
+      "Bash(node --check chunks.js)"
+    ]
+  }
+}
