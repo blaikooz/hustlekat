@@ -8,7 +8,8 @@
       "Bash(curl -s -o /dev/null -w \"index %{http_code}  styles %{http_code}\\\\n\" http://localhost:8000/index.html)",
       "Bash(curl -s -o /dev/null -w \"styles.css %{http_code}\\\\n\" http://localhost:8000/styles.css)",
       "Bash(curl -s -o /dev/null -w \"index %{http_code}\\\\n\" http://localhost:8000/index.html)",
-      "Bash(node --check chunks.js)"
+      "Bash(node --check chunks.js)",
+      "Bash(node -e \"import\\('node:child'\\).then\\(\\(\\)=>console.log\\('child OK'\\)\\).catch\\(e=>console.log\\('child FAIL:',e.code\\)\\)\")"
     ]
   }
 }

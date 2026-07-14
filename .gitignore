@@ -1,5 +1,23 @@
-.DS_Store
-__MACOSX/
-sprites_backup/
-.vscode/
 node_modules/
+dist/
+.atlas/
+*.tsbuildinfo
+
+# Old assets (not used in TS build)
+game.js
+chunks.js
+sprite sheet.png
+sprites_backup/
+
+# Generated atlas outputs
+public/assets/atlas/
+public/assets/cats/
+
+# OS / editor / tooling junk
+.DS_Store
+**/.DS_Store
+.vscode/
+.kilo/
+
+# Large source art archives (originals kept locally, not in the repo)
+*.zip
